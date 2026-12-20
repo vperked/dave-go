@@ -182,6 +182,13 @@ func (s *Session) joinPendingWelcomeLocked(welcome []byte) error {
 		return fmt.Errorf("%w: %v", errUnsupportedCipherSuite, suite)
 	}
 	groupID, err := s.joinGroupLocked(welcome)
+	// Fork: the Welcome names the group this session made itself for the
+	// channel (DAVE gives both the channel ID), which mls-go won't join
+	// over. The Welcome is the group Discord settled on: drop ours and
+	// join again (fork_welcome.go).
+	if errors.Is(err, mls.ErrGroupExists) && s.dropOwnGroupLocked() {
+		groupID, err = s.joinGroupLocked(welcome)
+	}
 	if err != nil {
 		return err
 	}

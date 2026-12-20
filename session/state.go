@@ -39,6 +39,10 @@ type Stats struct {
 	// mls-go panic. The session recovers and rejoins, but any non-zero value
 	// is an mls-go bug worth reporting with the logged stack.
 	WelcomePanics uint64
+	// OwnGroupsReplaced counts the Welcomes, out of WelcomesJoined, that
+	// named the group this session had made itself for the channel: it
+	// dropped its own and joined (fork_welcome.go). Fork: see FORK.md.
+	OwnGroupsReplaced uint64
 	// RecoveryAttempts counts recovery watchdogs armed, by an MLS fault
 	// (invalid commit/welcome) or by a send the voice gateway never got.
 	// See watchRecoveryLocked.
